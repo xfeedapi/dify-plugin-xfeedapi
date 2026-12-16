@@ -1,0 +1,55 @@
+identity:
+  name: get_trends
+  author: xfeedapi
+  label:
+    en_US: "Get Trending Topics"
+    zh_Hans: "获取热门趋势"
+description:
+  human:
+    en_US: "Fetch current X trending topics by tab: trending, news, sports, or entertainment."
+    zh_Hans: "按分类获取当前 X 热门趋势：trending、news、sports 或 entertainment。"
+  llm: "Get current X trending topics via GET /twitter/trends. Response holds trends."
+parameters:
+- name: tab
+  type: select
+  required: false
+  default: trending
+  options:
+  - value: trending
+    label:
+      en_US: trending
+      zh_Hans: trending
+  - value: news
+    label:
+      en_US: news
+      zh_Hans: news
+  - value: sports
+    label:
+      en_US: sports
+      zh_Hans: sports
+  - value: entertainment
+    label:
+      en_US: entertainment
+      zh_Hans: entertainment
+  label:
+    en_US: "Tab"
+    zh_Hans: "分类"
+  human_description:
+    en_US: "Trend category."
+    zh_Hans: "趋势分类。"
+  form: llm
+  llm_description: "Trend category: trending, news, sports, or entertainment."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Skip the gateway cache and pull live data. Cached responses (X-Cache: HIT) cost 50% of base credits."
+    zh_Hans: "跳过网关缓存，实时拉取数据。命中缓存（X-Cache: HIT）的响应按基础额度的 50% 计费。"
+  form: form
+extra:
+  python:
+    source: tools/get_trends.py

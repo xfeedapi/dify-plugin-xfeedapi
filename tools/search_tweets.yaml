@@ -1,0 +1,69 @@
+identity:
+  name: search_tweets
+  author: xfeedapi
+  label:
+    en_US: "Advanced Tweet Search"
+    zh_Hans: "高级推文搜索"
+description:
+  human:
+    en_US: "Search tweets with full X query syntax (from:, lang:, min_faves:, OR, quoted phrases), ranked by Latest or Top."
+    zh_Hans: "使用完整 X 搜索语法（from:、lang:、min_faves:、OR、引号短语）搜索推文，可按最新或热门排序。"
+  llm: "Search public tweets with X advanced search syntax via GET /twitter/tweet/advanced_search. Response holds tweets, has_next_page and next_cursor."
+parameters:
+- name: query
+  type: string
+  required: true
+  label:
+    en_US: "Query"
+    zh_Hans: "搜索语句"
+  human_description:
+    en_US: "X advanced search query, e.g. \"dify\" lang:en -is:retweet."
+    zh_Hans: "X 高级搜索语句，例如 \"dify\" lang:en -is:retweet。"
+  form: llm
+  llm_description: "X advanced search query string. Supports from:, to:, lang:, min_faves:, since:, until:, OR, -term and \"quoted phrases\"."
+- name: query_type
+  type: select
+  required: false
+  default: Latest
+  options:
+  - value: Latest
+    label:
+      en_US: Latest
+      zh_Hans: Latest
+  - value: Top
+    label:
+      en_US: Top
+      zh_Hans: Top
+  label:
+    en_US: "Query Type"
+    zh_Hans: "排序方式"
+  human_description:
+    en_US: "Ranking mode: Latest or Top."
+    zh_Hans: "排序方式：最新（Latest）或热门（Top）。"
+  form: llm
+  llm_description: "Ranking mode: Latest (newest first) or Top (most engaged)."
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: "Cursor"
+    zh_Hans: "分页游标"
+  human_description:
+    en_US: "Pagination cursor from next_cursor of the previous page. Leave empty for the first page."
+    zh_Hans: "上一页返回的 next_cursor，用于翻页；首页留空。"
+  form: llm
+  llm_description: "Opaque pagination cursor from next_cursor of the previous response. Omit for the first page."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Skip the gateway cache and pull live data. Cached responses (X-Cache: HIT) cost 50% of base credits."
+    zh_Hans: "跳过网关缓存，实时拉取数据。命中缓存（X-Cache: HIT）的响应按基础额度的 50% 计费。"
+  form: form
+extra:
+  python:
+    source: tools/search_tweets.py

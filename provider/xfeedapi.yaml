@@ -1,0 +1,40 @@
+identity:
+  author: xfeedapi
+  name: xfeedapi
+  label:
+    en_US: XFeedAPI
+    zh_Hans: XFeedAPI
+  description:
+    en_US: Public X (Twitter) data - profiles, timelines, advanced search, tweets by ID, replies, followers, list timelines, and trends - through the XFeedAPI REST gateway.
+    zh_Hans: 通过 XFeedAPI REST 网关读取公开 X（Twitter）数据：用户资料、时间线、高级搜索、按 ID 获取推文、回复、粉丝、列表时间线与热门趋势。
+  icon: icon.png
+  tags:
+    - social
+    - search
+    - utilities
+credentials_for_provider:
+  xfeedapi_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: XFeedAPI API Key
+      zh_Hans: XFeedAPI API 密钥
+    placeholder:
+      en_US: xf_...
+      zh_Hans: xf_...
+    help:
+      en_US: Create an API key in your XFeedAPI dashboard. New accounts get 5,000 free trial credits for 14 days, no credit card required.
+      zh_Hans: 在 XFeedAPI 控制台创建 API 密钥。新账户获得 5,000 免费试用额度，有效期 14 天，无需绑卡。
+    url: https://xfeedapi.com/dashboard/keys
+tools:
+  - tools/get_user_profile.yaml
+  - tools/get_user_tweets.yaml
+  - tools/search_tweets.yaml
+  - tools/get_tweets_by_ids.yaml
+  - tools/get_tweet_replies.yaml
+  - tools/get_user_followers.yaml
+  - tools/get_trends.yaml
+  - tools/get_list_tweets.yaml
+extra:
+  python:
+    source: provider/xfeedapi.py

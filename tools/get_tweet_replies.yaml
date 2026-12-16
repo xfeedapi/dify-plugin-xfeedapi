@@ -1,0 +1,76 @@
+identity:
+  name: get_tweet_replies
+  author: xfeedapi
+  label:
+    en_US: "Get Tweet Replies"
+    zh_Hans: "获取推文回复"
+description:
+  human:
+    en_US: "Fetch direct replies to a tweet, sorted by Recency, Relevance, Latest, or Likes."
+    zh_Hans: "获取某条推文的直接回复，可按时间、相关度、最新或点赞数排序。"
+  llm: "Get direct replies to one tweet via GET /twitter/tweet/replies. Response holds tweets, has_next_page and next_cursor."
+parameters:
+- name: tweet_id
+  type: string
+  required: true
+  label:
+    en_US: "Tweet ID"
+    zh_Hans: "推文 ID"
+  human_description:
+    en_US: "Numeric ID of the focal tweet."
+    zh_Hans: "目标推文的数字 ID。"
+  form: llm
+  llm_description: "Numeric ID of the tweet whose replies should be returned."
+- name: sort
+  type: select
+  required: false
+  default: Recency
+  options:
+  - value: Recency
+    label:
+      en_US: Recency
+      zh_Hans: Recency
+  - value: Relevance
+    label:
+      en_US: Relevance
+      zh_Hans: Relevance
+  - value: Latest
+    label:
+      en_US: Latest
+      zh_Hans: Latest
+  - value: Likes
+    label:
+      en_US: Likes
+      zh_Hans: Likes
+  label:
+    en_US: "Sort"
+    zh_Hans: "排序方式"
+  human_description:
+    en_US: "Reply sort order."
+    zh_Hans: "回复排序方式。"
+  form: form
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: "Cursor"
+    zh_Hans: "分页游标"
+  human_description:
+    en_US: "Pagination cursor from next_cursor of the previous page. Leave empty for the first page."
+    zh_Hans: "上一页返回的 next_cursor，用于翻页；首页留空。"
+  form: llm
+  llm_description: "Opaque pagination cursor from next_cursor of the previous response. Omit for the first page."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Skip the gateway cache and pull live data. Cached responses (X-Cache: HIT) cost 50% of base credits."
+    zh_Hans: "跳过网关缓存，实时拉取数据。命中缓存（X-Cache: HIT）的响应按基础额度的 50% 计费。"
+  form: form
+extra:
+  python:
+    source: tools/get_tweet_replies.py

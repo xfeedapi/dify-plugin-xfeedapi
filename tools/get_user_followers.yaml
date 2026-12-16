@@ -1,0 +1,72 @@
+identity:
+  name: get_user_followers
+  author: xfeedapi
+  label:
+    en_US: "Get User Followers"
+    zh_Hans: "获取用户粉丝"
+description:
+  human:
+    en_US: "List accounts following a user, up to 100 profiles per page."
+    zh_Hans: "列出关注某用户的账号，每页最多 100 个。"
+  llm: "List followers of one X user via GET /twitter/user/followers. Response holds followers, has_next_page and next_cursor."
+parameters:
+- name: user_name
+  type: string
+  required: false
+  label:
+    en_US: "Username"
+    zh_Hans: "用户名"
+  human_description:
+    en_US: "X handle without @ (provide user_name or user_id)."
+    zh_Hans: "不含 @ 的 X 用户名（user_name 与 user_id 二选一）。"
+  form: llm
+  llm_description: "X handle without the leading @, e.g. xfeedapi. Provide user_name or user_id."
+- name: user_id
+  type: string
+  required: false
+  label:
+    en_US: "User ID"
+    zh_Hans: "用户 ID"
+  human_description:
+    en_US: "Numeric X user ID (used instead of user_name when set)."
+    zh_Hans: "数字形式的 X 用户 ID（填写后优先于用户名）。"
+  form: llm
+  llm_description: "Numeric X user ID. Takes precedence over user_name when provided."
+- name: page_size
+  type: number
+  required: false
+  default: 20
+  min: 1
+  max: 100
+  label:
+    en_US: "Page Size"
+    zh_Hans: "每页数量"
+  human_description:
+    en_US: "Maximum profiles per page (1 to 100)."
+    zh_Hans: "每页最多返回的账号数（1 至 100）。"
+  form: form
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: "Cursor"
+    zh_Hans: "分页游标"
+  human_description:
+    en_US: "Pagination cursor from next_cursor of the previous page. Leave empty for the first page."
+    zh_Hans: "上一页返回的 next_cursor，用于翻页；首页留空。"
+  form: llm
+  llm_description: "Opaque pagination cursor from next_cursor of the previous response. Omit for the first page."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Skip the gateway cache and pull live data. Cached responses (X-Cache: HIT) cost 50% of base credits."
+    zh_Hans: "跳过网关缓存，实时拉取数据。命中缓存（X-Cache: HIT）的响应按基础额度的 50% 计费。"
+  form: form
+extra:
+  python:
+    source: tools/get_user_followers.py

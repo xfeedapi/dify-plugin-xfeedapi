@@ -1,0 +1,37 @@
+identity:
+  name: get_tweets_by_ids
+  author: xfeedapi
+  label:
+    en_US: "Get Tweets by IDs"
+    zh_Hans: "按 ID 批量获取推文"
+description:
+  human:
+    en_US: "Hydrate up to 50 tweets by ID with text, author, media, and engagement counts."
+    zh_Hans: "按 ID 批量获取最多 50 条推文，包含正文、作者、媒体与互动数据。"
+  llm: "Fetch up to 50 tweets by ID in one call via GET /twitter/tweets. Response holds tweets."
+parameters:
+- name: tweet_ids
+  type: string
+  required: true
+  label:
+    en_US: "Tweet IDs"
+    zh_Hans: "推文 ID 列表"
+  human_description:
+    en_US: "Comma- or newline-separated tweet IDs (up to 50)."
+    zh_Hans: "逗号或换行分隔的推文 ID（最多 50 个）。"
+  form: llm
+  llm_description: "Comma-separated list of 1 to 50 numeric tweet IDs."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Skip the gateway cache and pull live data. Cached responses (X-Cache: HIT) cost 50% of base credits."
+    zh_Hans: "跳过网关缓存，实时拉取数据。命中缓存（X-Cache: HIT）的响应按基础额度的 50% 计费。"
+  form: form
+extra:
+  python:
+    source: tools/get_tweets_by_ids.py

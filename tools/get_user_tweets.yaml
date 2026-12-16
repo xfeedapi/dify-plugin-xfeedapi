@@ -1,0 +1,70 @@
+identity:
+  name: get_user_tweets
+  author: xfeedapi
+  label:
+    en_US: "Get User Tweets"
+    zh_Hans: "获取用户最新推文"
+description:
+  human:
+    en_US: "Return the latest tweets from a user timeline (plus the pinned tweet) with cursor pagination."
+    zh_Hans: "返回用户时间线的最新推文（含置顶推文），支持游标分页。"
+  llm: "Get the latest tweets posted by one X user via GET /twitter/user/last_tweets. Response holds data.tweets, data.pin_tweet, has_next_page and next_cursor."
+parameters:
+- name: user_name
+  type: string
+  required: false
+  label:
+    en_US: "Username"
+    zh_Hans: "用户名"
+  human_description:
+    en_US: "X handle without @ (provide user_name or user_id)."
+    zh_Hans: "不含 @ 的 X 用户名（user_name 与 user_id 二选一）。"
+  form: llm
+  llm_description: "X handle without the leading @, e.g. xfeedapi. Provide user_name or user_id."
+- name: user_id
+  type: string
+  required: false
+  label:
+    en_US: "User ID"
+    zh_Hans: "用户 ID"
+  human_description:
+    en_US: "Numeric X user ID (used instead of user_name when set)."
+    zh_Hans: "数字形式的 X 用户 ID（填写后优先于用户名）。"
+  form: llm
+  llm_description: "Numeric X user ID. Takes precedence over user_name when provided."
+- name: include_replies
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Include Replies"
+    zh_Hans: "包含回复"
+  human_description:
+    en_US: "Include the user's replies alongside original posts."
+    zh_Hans: "同时返回该用户发出的回复。"
+  form: form
+- name: cursor
+  type: string
+  required: false
+  label:
+    en_US: "Cursor"
+    zh_Hans: "分页游标"
+  human_description:
+    en_US: "Pagination cursor from next_cursor of the previous page. Leave empty for the first page."
+    zh_Hans: "上一页返回的 next_cursor，用于翻页；首页留空。"
+  form: llm
+  llm_description: "Opaque pagination cursor from next_cursor of the previous response. Omit for the first page."
+- name: fresh
+  type: boolean
+  required: false
+  default: false
+  label:
+    en_US: "Fresh (Skip Cache)"
+    zh_Hans: "跳过缓存"
+  human_description:
+    en_US: "Skip the gateway cache and pull live data. Cached responses (X-Cache: HIT) cost 50% of base credits."
+    zh_Hans: "跳过网关缓存，实时拉取数据。命中缓存（X-Cache: HIT）的响应按基础额度的 50% 计费。"
+  form: form
+extra:
+  python:
+    source: tools/get_user_tweets.py

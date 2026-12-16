@@ -1,0 +1,49 @@
+# XFeedAPI Dify Plugin
+
+Official Dify tool plugin for **[XFeedAPI](https://xfeedapi.com)**, a REST API for public X (Twitter) data.
+
+Read user profiles, user timelines, advanced tweet search, tweets by ID, replies, followers, list timelines, and trending topics inside your Dify Workflows, Chatflows, and Agents. Paginated tools return `has_next_page` and `next_cursor`, and accept `cursor` for the next page.
+
+## Included Tools
+
+| Tool | Endpoint | Cursor |
+| --- | --- | --- |
+| **Get User Profile** (`get_user_profile`) | `GET /twitter/user/info` | — |
+| **Get User Tweets** (`get_user_tweets`) | `GET /twitter/user/last_tweets` | yes |
+| **Advanced Tweet Search** (`search_tweets`) — `query` + `query_type` Latest or Top | `GET /twitter/tweet/advanced_search` | yes |
+| **Get Tweets by IDs** (`get_tweets_by_ids`) — up to 50 IDs | `GET /twitter/tweets` | — |
+| **Get Tweet Replies** (`get_tweet_replies`) | `GET /twitter/tweet/replies` | yes |
+| **Get User Followers** (`get_user_followers`) — up to 100 per page | `GET /twitter/user/followers` | yes |
+| **Get Trending Topics** (`get_trends`) — trending, news, sports, entertainment | `GET /twitter/trends` | — |
+| **Get List Tweets** (`get_list_tweets`) | `GET /twitter/list/tweets` | yes |
+
+Every tool also accepts `fresh` (boolean) to skip the gateway cache. Cached responses return `X-Cache: HIT` and cost 50% of base credits.
+
+## Setup & Authentication
+
+1. Install **XFeedAPI** from Dify Marketplace.
+2. Create an account at https://xfeedapi.com and an API key (`xf_...`) at https://xfeedapi.com/dashboard/keys. New accounts get **5,000 free trial credits for 14 days**, no credit card required.
+3. Open **Authorize** on the XFeedAPI plugin in Dify and paste your `xf_...` key. The plugin sends it as the `X-API-Key` header to `https://api.xfeedapi.com`.
+4. XFeedAPI has no dedicated account endpoint, so Dify validates the key with one public profile lookup: `GET https://api.xfeedapi.com/twitter/user/info?userName=xfeedapi` (billed as a normal profile lookup).
+
+## Usage Examples
+
+- Agent prompt: "Find the latest English tweets about Dify with at least 50 likes" → `search_tweets` with `query: dify lang:en min_faves:50`.
+- Workflow: `get_user_profile` → `get_user_followers` (loop on `next_cursor`) to build an audience list.
+- Chatflow: "What is trending in sports on X right now?" → `get_trends` with `tab: sports`.
+
+## Pricing
+
+XFeedAPI is pay-as-you-go: $1 = 100,000 credits, and credits never expire. 4xx and 5xx responses cost 0 credits. Free Trial accounts can run up to 20 search requests per day. See https://xfeedapi.com/pricing for per-endpoint rates.
+
+## Connection & Links
+
+- **Source Repository:** https://github.com/xfeedapi/dify-plugin-xfeedapi
+- **XFeedAPI:** https://xfeedapi.com
+- **API Documentation:** https://xfeedapi.com/docs
+- **Privacy Policy:** https://xfeedapi.com/privacy
+- **Support Contact:** support@xfeedapi.com
+
+## License
+
+[MIT](LICENSE)
