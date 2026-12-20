@@ -33,8 +33,8 @@ Effective December 19, 2026, `api.twitterapi.io` permanently returns `HTTP 410 G
 - **Custom HTTP Request tools in Dify:** Change the request host from `https://api.twitterapi.io` to `https://api.xfeedapi.com` and pass `X-API-Key: xf_...`.
 - **Dify Marketplace plugin (`xfeedapi/xfeedapi`):** Authorize your `xf_...` key once and wire all 8 read-only tools directly into Workflows, Chatflows, and Agents (validation runs one billable `GET /twitter/user/info?userName=xfeedapi` lookup).
 - **Scope:** Public read-only X data only. Posting, DMs, login/cookie sessions, and webhook streams require Official X API v2.
-- **Billing:** `5,000` free trial credits (14 days, no card), `+20%` first top-up bonus, Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+2%`), and x402 Base USDC.
-- **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration>
+- **Billing:** `5,000` free trial credits (14 days, no card, `0.2 QPS`, `5` search calls/day), `+10%` first top-up bonus on `$25+` packs (up to `250,000` cr), Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+5%`), and x402 Base USDC.
+- **Guides:** [n8n, Dify & MCP Migration](https://xfeedapi.com/docs/n8n-dify-twitter-api-migration) · [Agent Playbook (`/migrate.md`)](https://xfeedapi.com/migrate.md) · [Compare Alternatives (`/vs`)](https://xfeedapi.com/vs) · [Full Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration)
 
 ## Usage Examples
 
@@ -44,7 +44,7 @@ Effective December 19, 2026, `api.twitterapi.io` permanently returns `HTTP 410 G
 
 ## Pricing
 
-XFeedAPI is pay-as-you-go: $1 = 100,000 credits, and credits never expire. 4xx and 5xx responses cost 0 credits. Free Trial accounts can run up to 20 search requests per day. See https://xfeedapi.com/pricing for per-endpoint rates.
+XFeedAPI is pay-as-you-go: $1 = 100,000 non-expiring credits (`$0.120/1K` timelines, `$0.100/1K` batch IDs, `$0.250/1K` search, `$0.180/1K` single profiles, `$0.030/1K` batch profiles & followers; `4–20 QPS` paid). 4xx and 5xx responses cost 0 credits. Free Trial accounts include 5 search requests per day (`0.2 QPS`). See https://xfeedapi.com/pricing for per-endpoint rates.
 
 ## Connection & Links
 
