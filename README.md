@@ -26,6 +26,16 @@ Every tool also accepts `fresh` (boolean) to skip the gateway cache. Cached resp
 3. Open **Authorize** on the XFeedAPI plugin in Dify and paste your `xf_...` key. The plugin sends it as the `X-API-Key` header to `https://api.xfeedapi.com`.
 4. XFeedAPI has no dedicated account endpoint, so Dify validates the key with one public profile lookup: `GET https://api.xfeedapi.com/twitter/user/info?userName=xfeedapi` (billed as a normal profile lookup).
 
+## Migrating from twitterapi.io (HTTP 410)
+
+Effective December 19, 2026, `api.twitterapi.io` permanently returns `HTTP 410 Gone` (`service_discontinued`).
+
+- **Custom HTTP Request tools in Dify:** Change the request host from `https://api.twitterapi.io` to `https://api.xfeedapi.com` and pass `X-API-Key: xf_...`.
+- **Dify Marketplace plugin (`xfeedapi/xfeedapi`):** Authorize your `xf_...` key once and wire all 8 read-only tools directly into Workflows, Chatflows, and Agents (validation runs one billable `GET /twitter/user/info?userName=xfeedapi` lookup).
+- **Scope:** Public read-only X data only. Posting, DMs, login/cookie sessions, and webhook streams require Official X API v2.
+- **Billing:** `5,000` free trial credits (14 days, no card), `+20%` first top-up bonus, Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+2%`), and x402 Base USDC.
+- **Guide:** <https://xfeedapi.com/docs/twitterapi-io-migration>
+
 ## Usage Examples
 
 - Agent prompt: "Find the latest English tweets about Dify with at least 50 likes" → `search_tweets` with `query: dify lang:en min_faves:50`.
