@@ -32,7 +32,7 @@ Effective December 19, 2026, `api.twitterapi.io` permanently returns `HTTP 410 G
 
 - **Custom HTTP Request tools in Dify:** Change the request host from `https://api.twitterapi.io` to `https://api.xfeedapi.com` and pass `X-API-Key: xf_...`.
 - **Dify Marketplace plugin (`xfeedapi/xfeedapi`):** Authorize your `xf_...` key once and wire all 8 read-only tools directly into Workflows, Chatflows, and Agents (validation runs one billable `GET /twitter/user/info?userName=xfeedapi` lookup).
-- **Scope:** Public read-only X data only. Posting, DMs, login/cookie sessions, and webhook streams require Official X API v2.
+- **Scope & roadmap:** Public X data operations across 37 live `/twitter/*` routes with zero cookies required. Managed real-time Author & Keyword Webhooks and SSE/WebSocket streams are in active V2 development (cached REST polling is live today).
 - **Billing:** `5,000` free trial credits (14 days, no card, `0.2 QPS`, `5` search calls/day), `+10%` first top-up bonus on `$25+` packs (up to `250,000` cr), Whop (Card/Apple Pay), direct Alipay (CNY), NOWPayments Crypto (`+5%`), and x402 Base USDC.
 - **Guides:** [n8n, Dify & MCP Migration](https://xfeedapi.com/docs/n8n-dify-twitter-api-migration) · [Agent Playbook (`/migrate.md`)](https://xfeedapi.com/migrate.md) · [Compare Alternatives (`/vs`)](https://xfeedapi.com/vs) · [Full Migration Guide](https://xfeedapi.com/docs/twitterapi-io-migration)
 
